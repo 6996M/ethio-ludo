@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETHIO LUDO</title>
+<style>
+body {
+  background: #123b2b;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+  padding: 20px;
+}
+h1 { color: gold; }
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, 55px);
+  gap: 5px;
+  justify-content: center;
+  margin: 25px auto;
+}
+.cell {
+  width: 55px;
+  height: 55px;
+  background: white;
+  border-radius: 8px;
+}
+.red { background: red; }
+.blue { background: blue; }
+button {
+  padding: 14px 25px;
+  font-size: 18px;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+<h1>🇪🇹 ETHIO LUDO</h1>
+<h3>Online Ludo Game</h3>
+<p id="turn">Player 1 ተራ ነው</p>
+<div class="board" id="board"></div>
+<h2 id="dice">🎲 0</h2>
+<button onclick="rollDice()">🎲 ዳይስ ጣል</button>
+<script>
+let positions = [0, 0];
+let player = 0;
+const board = document.getElementById("board");
+
+function drawBoard() {
+  board.innerHTML = "";
+  for (let i = 0; i < 25; i++) {
+    let cell = document.createElement("div");
+    cell.className = "cell";
+    if (positions[0] === i) cell.classList.add("red");
+    if (positions[1] === i) cell.classList.add("blue");
+    board.appendChild(cell);
+  }
+}
+function rollDice() {
+  let n = Math.floor(Math.random() * 6) + 1;
+  document.getElementById("dice").innerText = "🎲 " + n;
+  positions[player] = Math.min(24, positions[player] + n);
+  drawBoard();
+  if (positions[player] === 24) {
+    alert("Player " + (player + 1) + " አሸነፈ!");
+    positions = [0, 0];
+  }
+  player = 1 - player;
+  document.getElementById("turn").innerText =
+    "Player " + (player + 1) + " ተራ ነው";
+}
+drawBoard();
+</script>
+</body>
+</html>
